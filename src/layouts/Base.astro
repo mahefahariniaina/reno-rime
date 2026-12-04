@@ -1,0 +1,98 @@
+---
+import '@fontsource-variable/oswald';
+import '@fontsource-variable/urbanist';
+import '../styles/global.css';
+import { lien, maquette } from '../data/contenu';
+import { domaine } from '../../site.config.mjs';
+
+interface Props {
+  titre: string;
+  description: string;
+}
+const { titre, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {domaine ? <link rel="canonical" href={`https://${domaine}/`} /> : <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={lien('/favicon.ico?v=2')} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={lien('/favicon.svg?v=2')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={lien('/favicon-32.png?v=2')} />
+    <link rel="apple-touch-icon" href={lien('/apple-touch-icon.png?v=2')} />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <a href="#contenu" class="evitement">Aller au contenu</a>
+    {!domaine && <p class="maquette">{maquette.texte} <a href={maquette.lien}>{maquette.libelleLien}</a></p>}
+    <slot />
+    <script>
+      // Menu mobile.
+      const entete = document.querySelector('.entete');
+      const bouton = document.querySelector<HTMLButtonElement>('.entete__burger');
+      bouton?.addEventListener('click', () => {
+        const ouvert = entete?.classList.toggle('ouvert');
+        bouton.setAttribute('aria-expanded', String(!!ouvert));
+      });
+      document.querySelectorAll('.entete__nav a').forEach((a) =>
+        a.addEventListener('click', () => entete?.classList.remove('ouvert')),
+      );
+
+      // Carrousels : les flèches font défiler d'une carte.
+      document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((c) => {
+        const piste = c.querySelector<HTMLElement>('.piste');
+        if (!piste) return;
+        const pas = () => (piste.firstElementChild as HTMLElement | null)?.offsetWidth ?? 300;
+        c.querySelectorAll<HTMLButtonElement>('[data-sens]').forEach((b) =>
+          b.addEventListener('click', () => piste.scrollBy({ left: Number(b.dataset.sens) * (pas() + 24), behavior: 'smooth' })),
+        );
+      });
+
+      // Profondeur : la photo d'accueil glisse plus lentement que son cadre en forme de toit.
+      const cadre = document.querySelector<HTMLElement>('.accueil__photo picture');
+      const photo = cadre?.querySelector<HTMLElement>('img');
+      if (cadre && photo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let attente = false;
+        const majDecal = () => {
+          attente = false;
+          const r = cadre.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          const max = r.height * 0.055;
+          const decal = Math.max(-max, Math.min(max, (r.top + r.height / 2 - innerHeight / 2) * -0.12));
+          photo.style.setProperty('--decal', `${decal.toFixed(1)}px`);
+        };
+        addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(majDecal); } }, { passive: true });
+        majDecal();
+      }
+
+      // Demande de devis : envoyée par FormSubmit ; « Demande envoyée » seulement si l'envoi a réussi.
+      document.querySelectorAll<HTMLFormElement>('form[data-devis]').forEach((f) =>
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const envoi = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+          const message = f.querySelector<HTMLElement>('.formulaire__merci')!;
+          envoi.disabled = true;
+          try {
+            const r = await fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: new FormData(f),
+            });
+            const rep = await r.json();
+            if (!r.ok || String(rep.success) !== 'true') throw new Error('envoi refusé');
+            message.textContent = 'Demande envoyée. Nous vous rappelons.';
+            f.reset();
+          } catch {
+            message.textContent = `L’envoi n’a pas fonctionné. Appelez-nous au ${f.dataset.tel}.`;
+          }
+          f.classList.add('envoye');
+          envoi.disabled = false;
+        }),
+      );
+    </script>
+  </body>
+</html>

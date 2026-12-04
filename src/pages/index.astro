@@ -1,0 +1,271 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import Picto from '../components/Picto.astro';
+import {
+  entreprise as e, nav, accueil, prestations, entrepriseSection as apropos,
+  avis, realisations, region, contact, appel,
+} from '../data/contenu';
+import { emailDevis } from '../../site.config.mjs';
+
+const br = (t: string) => t.split('\n');
+---
+
+<Base titre={`${e.nom} | Charpente et couverture à Cossonay`} description={accueil.texte}>
+  <!-- En-tête blanc : logo, menu, téléphone direct et demande de devis -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a href="#accueil" class="entete__logo" aria-label={`${e.nom}, retour en haut`}><Logo /></a>
+      <nav class="entete__nav" aria-label="Navigation principale">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a href={`tel:${e.telephoneLien}`} class="bouton bouton--contour entete__tel" aria-label={`Appeler le ${e.telephone}`}>
+        <Icon name="phone" size={16} /> <span>{e.telephone}</span>
+      </a>
+      <button class="entete__burger" aria-label="Menu" aria-expanded="false"><Icon name="menu" size={26} /></button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- Accueil -->
+    <section class="accueil" id="accueil">
+      <div class="conteneur accueil__texte">
+        <h1>{br(accueil.titre).map((l) => <span>{l}</span>)}</h1>
+        <p class="accueil__intro">{accueil.texte}</p>
+        <div class="boutons">
+          <a href="#contact" class="bouton bouton--accent">Demander un devis <Icon name="arrowRight" size={15} /></a>
+        </div>
+      </div>
+      <div class="accueil__photo">
+        <Photo src={accueil.photo} alt={accueil.alt} sizes="100vw" eager />
+        <div class="badge">
+          <strong>{accueil.badge.chiffre}</strong>
+          <span>{accueil.badge.texte}</span>
+        </div>
+      </div>
+      <ul class="bandeau">
+        {accueil.points.map((p) => <li><Icon name="check" size={18} /> {p}</li>)}
+      </ul>
+    </section>
+
+    <!-- Prestations -->
+    <section class="section" id="prestations" data-carrousel>
+      <div class="conteneur">
+        <div class="tete">
+          <div>
+            <p class="surtitre">{prestations.surtitre}</p>
+            <h2>{br(prestations.titre).map((l) => <span>{l}</span>)}</h2>
+          </div>
+          <a href="#contact" class="bouton bouton--contour bouton--petit">Toutes nos prestations <Icon name="arrowRight" size={15} /></a>
+        </div>
+        <div class="piste">
+          {prestations.liste.map((p) => (
+            <article class="carte">
+              <div class="carte__photo"><Photo src={p.photo} alt={p.titre} sizes="(max-width: 760px) 85vw, 33vw" /></div>
+              <h3 class="carte__titre"><Picto nom={p.picto} /> {p.titre}</h3>
+              <p>{p.texte}</p>
+              <a href="#contact" class="lien">En savoir plus <Icon name="arrowRight" size={13} /></a>
+            </article>
+          ))}
+        </div>
+        <div class="fleches">
+          <button data-sens="-1" aria-label="Prestations précédentes"><Icon name="glisser-gauche" size={16} /></button>
+          <button data-sens="1" aria-label="Prestations suivantes" class="plein"><Icon name="glisser-droite" size={16} /></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- L'entreprise -->
+    <section class="section section--creme" id="entreprise">
+      <div class="conteneur apropos">
+        <div class="apropos__photo">
+          <Photo src={apropos.photo} alt={apropos.alt} sizes="(max-width: 760px) 100vw, 45vw" />
+        </div>
+        <div>
+          <p class="surtitre">{apropos.surtitre}</p>
+          <h2>{br(apropos.titre).map((l) => <span>{l}</span>)}</h2>
+          <p class="texte">{apropos.texte}</p>
+          <ul class="coches">
+            {apropos.points.map((p) => (
+              <li><Icon name="check" size={18} /><p><strong>{p.titre}</strong> {p.texte}</p></li>
+            ))}
+          </ul>
+          <a href="#contact" class="bouton bouton--accent">Demander un devis <Icon name="arrowRight" size={15} /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avis Google -->
+    <section class="section" id="avis" data-carrousel>
+      <div class="conteneur">
+        <div class="tete">
+          <div>
+            <p class="surtitre">{avis.surtitre}</p>
+            <h2>{avis.titre}</h2>
+          </div>
+          <a class="note" href={e.ficheGoogle} target="_blank" rel="noopener">{avis.note} <Icon name="arrowRight" size={13} /></a>
+        </div>
+        <div class="piste">
+          {avis.liste.map((a) => (
+            <figure class="avis">
+              <span class="etoiles">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={13} fill />)}</span>
+              <blockquote>« {a.texte} »</blockquote>
+              <figcaption>{a.nom}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="fleches">
+          <button data-sens="-1" aria-label="Avis précédents"><Icon name="glisser-gauche" size={16} /></button>
+          <button data-sens="1" aria-label="Avis suivants" class="plein"><Icon name="glisser-droite" size={16} /></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Réalisations -->
+    <section class="section section--creme" id="realisations" data-carrousel>
+      <div class="conteneur">
+        <div class="tete">
+          <div>
+            <p class="surtitre">{realisations.surtitre}</p>
+            <h2>{realisations.titre}</h2>
+          </div>
+          <div class="fleches fleches--haut">
+            <span>Galerie</span>
+            <button data-sens="-1" aria-label="Chantiers précédents"><Icon name="glisser-gauche" size={16} /></button>
+            <button data-sens="1" aria-label="Chantiers suivants" class="plein"><Icon name="glisser-droite" size={16} /></button>
+          </div>
+        </div>
+        <div class="piste">
+          {realisations.liste.map((r) => (
+            <figure class="realisation">
+              <div class="realisation__photo"><Photo src={r.photo} alt={r.titre} sizes="(max-width: 760px) 85vw, 33vw" /></div>
+              <figcaption>
+                <h3>{r.titre}</h3>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Région -->
+    <section class="section section--rose" id="region">
+      <div class="conteneur region">
+        <div>
+          <p class="surtitre">{region.surtitre}</p>
+          <h2>{br(region.titre).map((l) => <span>{l}</span>)}</h2>
+          <p class="texte">{region.texte}</p>
+          <ul class="coordonnees coordonnees--region">
+            <li>
+              <span class="coordonnees__icone"><Icon name="pin" size={20} /></span>
+              <div><small>Adresse</small><span>{e.adresse}, {e.npaVille}</span></div>
+            </li>
+          </ul>
+          <a href={e.ficheGoogle} class="bouton bouton--accent" target="_blank" rel="noopener">Voir notre fiche Google <Icon name="arrowRight" size={15} /></a>
+        </div>
+        <div class="region__carte">
+          <iframe
+            title={`Carte : ${e.nom}`}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(region.carte)}&z=13&output=embed`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="conteneur contact">
+        <div>
+          <p class="surtitre">{contact.surtitre}</p>
+          <h2>{contact.titre}</h2>
+          <p class="texte">{emailDevis ? contact.texte : contact.texteAppel}</p>
+          <ul class="coordonnees">
+            <li>
+              <span class="coordonnees__icone"><Icon name="phone" size={20} /></span>
+              <div><small>Téléphone</small><a href={`tel:${e.telephoneLien}`}>{e.telephone}</a></div>
+            </li>
+            <li>
+              <span class="coordonnees__icone"><Icon name="pin" size={20} /></span>
+              <div><small>Adresse</small><span>{e.adresse}, {e.npaVille}</span></div>
+            </li>
+            <li>
+              <span class="coordonnees__icone"><Icon name="instagram" size={20} /></span>
+              <div><small>Instagram</small><a href={e.instagram.lien} target="_blank" rel="noopener">{e.instagram.compte}</a></div>
+            </li>
+          </ul>
+        </div>
+        {!emailDevis && (
+          <div class="formulaire">
+            <h3>Votre demande</h3>
+            <p>Appelez-nous pour parler de votre projet et demander un devis.</p>
+            <a href={`tel:${e.telephoneLien}`} class="bouton bouton--accent"><Icon name="phone" size={15} /> {e.telephone}</a>
+          </div>
+        )}
+        {emailDevis && <form class="formulaire" data-devis data-tel={e.telephone} action={`https://formsubmit.co/${emailDevis}`} method="POST">
+          <input type="hidden" name="_subject" value="Demande de devis depuis le site" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <h3>Votre demande</h3>
+          <p class="formulaire__intro">Les champs marqués * sont obligatoires.</p>
+          <div class="formulaire__grille">
+            <label>Nom *<input type="text" name="nom" placeholder="Jean Dupont" autocomplete="name" required /></label>
+            <label>Téléphone *<input type="tel" name="tel" placeholder="079 123 45 67" autocomplete="tel" required /></label>
+            <label>E-mail<input type="email" name="email" placeholder="jean@exemple.ch" autocomplete="email" /></label>
+            <label>Type de projet
+              <select name="type">
+                <option value="">Choisir…</option>
+                {contact.types.map((t) => <option>{t}</option>)}
+              </select>
+            </label>
+          </div>
+          <label>Votre projet<textarea name="projet" rows="5" placeholder="Quelques mots sur votre projet, le lieu et vos délais…"></textarea></label>
+          <button type="submit" class="bouton bouton--accent">Envoyer ma demande <Icon name="arrowRight" size={15} /></button>
+          <p class="formulaire__merci" role="status"></p>
+        </form>}
+      </div>
+    </section>
+
+    <!-- Appel final -->
+    <section class="appel">
+      <Photo src={appel.photo} alt="" sizes="100vw" class="appel__fond" />
+      <div class="conteneur appel__texte">
+        <h2>{appel.titre}</h2>
+        <p>{emailDevis ? appel.texte : appel.texteAppel}</p>
+        <div class="boutons">
+          <a href="#contact" class="bouton bouton--accent">Demander un devis <Icon name="arrowRight" size={15} /></a>
+          <a href={`tel:${e.telephoneLien}`} class="bouton bouton--contour-clair"><Icon name="phone" size={15} /> {e.telephone}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="pied">
+    <div class="conteneur pied__grille">
+      <div>
+        <a href="#accueil" class="entete__logo" aria-label={`${e.nom}, retour en haut`}><Logo clair /></a>
+        <p>Charpente, couverture et constructions en bois à Cossonay-Ville.</p>
+        <ul class="pied__contact">
+          <li><Icon name="phone" size={15} /> <a href={`tel:${e.telephoneLien}`}>{e.telephone}</a></li>
+          <li><Icon name="instagram" size={15} /> <a href={e.instagram.lien} target="_blank" rel="noopener">{e.instagram.compte}</a></li>
+          <li><Icon name="pin" size={15} /> {e.adresse}, {e.npaVille}</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pied__titre">Prestations</h2>
+        <ul>{prestations.liste.map((p) => <li><a href="#prestations">{p.titre}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="pied__titre">Pages</h2>
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="pied__bas">
+      <span>© 2026 {e.nom}. Tous droits réservés.</span>
+    </div>
+  </footer>
+</Base>

@@ -1,0 +1,144 @@
+// Textes du site Réno Rime Charpente Couverture Sàrl.
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const lien = (chemin: string) => (chemin.startsWith('/') ? `${base}${chemin}` : chemin);
+
+export const maquette = {
+  texte: 'Maquette réalisée par',
+  lien: 'https://www.toplead.ch',
+  libelleLien: 'toplead.ch',
+};
+
+export const entreprise = {
+  nom: 'Réno Rime Charpente Couverture Sàrl',
+  nomCourt: 'Réno Rime',
+  region: 'la région de Cossonay',
+  adresse: 'Chemin du Levant 7',
+  npaVille: '1304 Cossonay-Ville',
+  telephone: '079 764 25 64',
+  telephoneLien: '+41797642564',
+  instagram: { compte: '@reno_rime_charpente', lien: 'https://www.instagram.com/reno_rime_charpente/' },
+  ficheGoogle: 'https://maps.google.com/?cid=1729461971751667560',
+};
+
+export const nav = [
+  { label: 'Accueil', href: '#accueil' },
+  { label: 'Prestations', href: '#prestations' },
+  { label: 'Réalisations', href: '#realisations' },
+  { label: 'Avis', href: '#avis' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const accueil = {
+  titre: 'Charpente et couverture\nà Cossonay',
+  texte:
+    'Charpentes, toitures, cabanes et remises, pergolas, carports et lambris : Réno Rime construit et rénove en bois, du levage de la charpente jusqu’aux finitions.',
+  photo: 'couverture.jpg',
+  alt: 'Rénovation d’une toiture par Réno Rime, avec vue sur le lac',
+  badge: { chiffre: '5,0 sur Google', texte: '3 avis clients' },
+  points: ['Charpente', 'Couverture', 'Cabanes, pergolas et carports'],
+};
+
+export const prestations = {
+  surtitre: 'Nos prestations',
+  titre: 'Du toit\naux finitions en bois',
+  liste: [
+    {
+      titre: 'Charpente',
+      texte: 'Charpentes neuves et rénovations, préparées puis levées à la grue sur le chantier.',
+      photo: 'charpente.jpg',
+      picto: 'charpente',
+    },
+    {
+      titre: 'Couverture',
+      texte: 'Rénovation et réfection de toitures, avec échafaudage et sécurité du chantier.',
+      photo: 'couverture.jpg',
+      picto: 'isolation',
+    },
+    {
+      titre: 'Cabanes et remises',
+      texte: 'Cabanes de jardin, remises et annexes en bois, avec bardage et portes coulissantes.',
+      photo: 'remise.jpg',
+      picto: 'ossature',
+    },
+    {
+      titre: 'Pergolas',
+      texte: 'Pergolas en bois contre la façade, pour profiter de la terrasse à l’ombre.',
+      photo: 'pergola.jpg',
+      picto: 'couvert',
+    },
+    {
+      titre: 'Carports',
+      texte: 'Couverts à voiture en bois, adossés à la maison ou indépendants.',
+      photo: 'carport.jpg',
+      picto: 'couvert',
+    },
+    {
+      titre: 'Lambris',
+      texte: 'Lambris aux murs et sous les combles, pour habiller une pièce de bois.',
+      photo: 'lambris.jpg',
+      picto: 'interieur',
+    },
+  ],
+};
+
+export const entrepriseSection = {
+  surtitre: 'L’entreprise',
+  titre: 'Une équipe jeune,\nsur vos chantiers',
+  texte:
+    'Réno Rime est installée à Cossonay-Ville. L’équipe prend en charge la charpente et la couverture, et réalise aussi les petites constructions en bois du jardin et de la maison.',
+  photo: 'toiture-grue.jpg',
+  alt: 'L’équipe Réno Rime sur une charpente, pendant le levage à la grue',
+  points: [
+    { titre: 'Charpente et couverture.', texte: 'La structure du toit et la toiture, faites par la même équipe.' },
+    { titre: 'Petites constructions en bois.', texte: 'Cabanes, remises, pergolas et carports, pour les particuliers.' },
+    { titre: 'Un numéro direct.', texte: 'Vous appelez le 079 764 25 64 et parlez de votre projet.' },
+  ],
+};
+
+// Vrais avis de la fiche Google (relevé du 24.11.2026). Textes repris tels quels.
+export const avis = {
+  surtitre: 'Avis Google',
+  titre: 'Ce que disent nos clients',
+  note: '5,0 sur 5 · 3 avis Google',
+  liste: [
+    { texte: 'Équipe jeune et dynamique, très bon accueil. A recommander absolument. Big up', nom: 'Jean-Luc Desaules' },
+    { texte: 'Très bonne équipe, pros, serviables et très compétants. Je recommande cette entreprise !', nom: 'Walter P.' },
+  ],
+};
+
+// Photos de la fiche Google. Lieux inconnus : on ne les affiche pas.
+export const realisations = {
+  surtitre: 'Nos réalisations',
+  titre: 'Nos derniers chantiers',
+  liste: [
+    { photo: 'levage.jpg', titre: 'Levage d’une charpente à la grue' },
+    { photo: 'ossature.jpg', titre: 'Pose d’éléments en bois' },
+    { photo: 'remise.jpg', titre: 'Remise en bois avec porte coulissante' },
+    { photo: 'cabane.jpg', titre: 'Cabane en bois' },
+    { photo: 'toiture-grue.jpg', titre: 'Charpente de toiture' },
+    { photo: 'pergola.jpg', titre: 'Pergola sur terrasse' },
+  ],
+};
+
+export const region = {
+  surtitre: 'Où nous trouver',
+  titre: 'À Cossonay-Ville',
+  texte: 'Notre entreprise se trouve au Chemin du Levant 7, à Cossonay-Ville. Retrouvez notre fiche Google, nos avis et nos photos.',
+  carte: 'Réno Rime Charpente Couverture Sàrl, Chemin du Levant 7, 1304 Cossonay',
+};
+
+export const contact = {
+  surtitre: 'Contact',
+  titre: 'Parlons de votre projet',
+  texte: 'Décrivez-nous votre projet de charpente, de toiture ou de construction en bois. Nous vous rappelons.',
+  texteAppel: 'Un projet de charpente, de toiture ou de construction en bois ? Appelez-nous directement.',
+  types: ['Charpente', 'Couverture', 'Cabane ou remise', 'Pergola', 'Carport', 'Lambris', 'Autre'],
+};
+
+export const appel = {
+  titre: 'Un projet en bois ?',
+  texte: 'Charpente, toiture, cabane ou pergola : appelez-nous ou envoyez votre demande.',
+  texteAppel: 'Charpente, toiture, cabane ou pergola : appelez-nous.',
+  photo: 'charpente.jpg',
+};

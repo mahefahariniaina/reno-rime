@@ -1,0 +1,16 @@
+---
+// Logo provisoire : une ferme de charpente (le triangle du toit, le poinçon et deux contrefiches) + le nom.
+interface Props { clair?: boolean }
+const { clair = false } = Astro.props;
+---
+
+<span class:list={['logo', { 'logo--clair': clair }]}>
+  <svg class="logo__signe" viewBox="0 0 48 34" width="46" height="33" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M3 30 24 5l21 25" stroke-width="4.2" />
+      <path d="M1 30.5h46" stroke-width="3.4" />
+      <path d="M24 9v21M24 29 14.5 18.6M24 29l9.5-10.4" stroke-width="2.4" class="logo__bois" />
+    </g>
+  </svg>
+  <span class="logo__nom"><b>Réno</b> Rime</span>
+</span>
