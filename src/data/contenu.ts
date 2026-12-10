@@ -101,7 +101,7 @@ export const entrepriseSection = {
   surtitre: 'L’entreprise',
   titre: 'Du dessin\nà la réalisation',
   texte:
-    'Une équipe jeune, sur vos chantiers. Réno Rime est installée à Cossonay-Ville. L’équipe prend en charge la charpente, la couverture et l’isolation, et réalise aussi pergolas, couverts et aménagements de combles.',
+    'Une équipe jeune, sur vos chantiers. Réno Rime existe depuis 2018 et est installée à Cossonay-Ville. L’équipe prend en charge la charpente, la couverture et l’isolation, et réalise aussi pergolas, couverts et aménagements de combles.',
   photo: 'toiture-grue.jpg',
   alt: 'L’équipe Réno Rime sur une charpente, pendant le levage à la grue',
   points: [
