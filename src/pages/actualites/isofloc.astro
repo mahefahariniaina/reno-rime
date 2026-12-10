@@ -1,0 +1,96 @@
+---
+// Article du mois de décembre 2026, validé par Joël le 10.12.2026.
+// Texte et sources : toplead-prospection/clients/reno-rime/2026-12-article-isofloc.md (version 6).
+// Chantier : Gimel (VD), photo et description envoyées par le client le 09.12.2026.
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import Protege from '../../components/Protege.astro';
+import Logo from '../../components/Logo.astro';
+import { entreprise as e, lien } from '../../data/contenu';
+
+const titre = 'Isofloc : une isolation de toiture écologique, qui garde les combles frais en été';
+const intro = 'Quand on nous demande d’isoler une toiture, nous avons plusieurs solutions. Mais il y en a une que nous préférons, et de loin : isofloc. Un isolant fait de papier recyclé, fabriqué en Suisse, que l’on souffle dans la toiture. On vous explique pourquoi.';
+const avant = [
+  { titre: 'Un isolant fait de papier recyclé', textes: [
+    'Isofloc, c’est de la ouate de cellulose. Des journaux invendus et des papiers triés, broyés jusqu’à devenir une fibre grise et légère. Plus de neuf dixièmes du produit, c’est du papier. Le reste sert à le protéger, notamment contre le feu.',
+    '« On donne une deuxième vie au papier journal », disent Yann et Joël. C’est ce qui nous a plu en premier.'] },
+  { titre: 'Fabriqué à Bütschwil, posé chez vous', textes: [
+    'L’usine se trouve à Bütschwil, dans le canton de Saint-Gall. On y fabrique de la ouate de cellulose depuis 1995. Du papier suisse, transformé en Suisse, posé par une entreprise de Cossonay : le chemin est court.',
+    'C’est aussi là-bas que Joël est allé se former, en septembre 2026. Deux jours de cours pratique sur les techniques et les machines d’insufflation, et son diplôme d’applicateur isofloc au retour.'], diplome: true },
+  { titre: 'Soufflé, pas découpé', textes: [
+    'Isofloc ne se pose pas en panneaux. Il arrive en sacs, passe dans une machine, et il est soufflé par un tuyau dans l’épaisseur de la toiture.',
+    'En rénovation, ça change tout. Dans une vieille ferme ou une maison ancienne, rien n’est jamais tout à fait droit. Découper un isolant pour suivre chaque chevron et chaque recoin, c’est très difficile à faire bien. Soufflé, isofloc va se loger partout, jusque dans le moindre coin.'] },
+  { titre: 'Une isolation contre la chaleur en été', textes: [
+    'C’est l’avantage que Yann et Joël préfèrent. Avec isofloc, la chaleur met des heures à traverser la toiture.',
+    'En plein été, vous fermez les volets le matin. Le temps que la chaleur du toit arrive à l’intérieur, c’est déjà le soir, et vous aérez. Les combles restent frais. En hiver, c’est l’inverse : la chaleur reste chez vous.'] },
+];
+---
+
+<Base titre={`${titre} | ${e.nomCourt}`} description={intro}>
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a href={lien('/')} class="entete__logo" aria-label={`${e.nom}, retour à l’accueil`}><Logo /></a>
+      <Protege type="tel" class="bouton bouton--contour entete__tel"><Icon name="phone" size={16} /> </Protege>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <article class="section actu">
+      <div class="conteneur actu__colonne">
+        <p class="surtitre">Actualité · Décembre 2026</p>
+        <h1 class="actu__titre">{titre}</h1>
+        <p class="actu__intro">{intro}</p>
+        <Photo src="isofloc-camion.jpg" alt="Le camion de Réno Rime chargé de sacs isofloc" sizes="(max-width: 760px) 100vw, 760px" class="actu__photo" eager />
+        {avant.map((p) => (
+          <section>
+            <h2>{p.titre}</h2>
+            {p.textes.map((x) => <p>{x}</p>)}
+            {p.diplome && <Photo src="isofloc-diplome.jpg" alt="Diplôme d’applicateur isofloc de Joël Rime" sizes="(max-width: 760px) 100vw, 420px" class="actu__photo actu__photo--petite" />}
+          </section>
+        ))}
+
+        <section>
+          <h2>Un de nos chantiers : une toiture à Gimel</h2>
+          <Photo src="isofloc-chantier-gimel.jpg" alt="Maison à Gimel vue du ciel : charpente et isolation isofloc de la toiture par Réno Rime" sizes="(max-width: 760px) 100vw, 760px" class="actu__photo" />
+          <p>À Gimel, dans le canton de Vaud, sur cette maison neuve, nous avons taillé et posé la charpente, posé les pare-vapeur, puis isolé la toiture avec isofloc, soufflé.</p>
+        </section>
+
+        <section>
+          <h2>Et pour votre toiture ?</h2>
+          <p>Nous travaillons entre Morges et Yverdon et sur tout le pied du Jura, presque toujours en rénovation. La rénovation énergétique est devenue notre activité principale.</p>
+        </section>
+        <div class="actu__appel">
+          <p>Vous avez une toiture à isoler ? Appelez Yann, on passe voir.</p>
+          <Protege type="tel" class="bouton bouton--accent"><Icon name="phone" size={16} /> </Protege>
+        </div>
+        <p><a href={lien('/')}>← Retour à l’accueil</a></p>
+      </div>
+    </article>
+  </main>
+</Base>
+
+<style>
+  /* Colonne de lecture centrée : sur ordinateur, le texte ne colle pas au bord gauche. */
+  .actu__colonne { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .actu__titre { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; margin: 0.3em 0 0.5em; }
+  .actu__intro { font-size: 1.15rem; line-height: 1.6; }
+  .actu :global(.actu__photo), .actu :global(picture img) { display: block; width: 100%; height: auto; border-radius: 14px; margin: 1.6rem 0; }
+  .actu :global(.actu__photo--petite) { max-width: 420px; }
+  /* Sur ordinateur, la grande photo en hauteur est recadrée en paysage pour ne pas remplir tout l'écran. */
+  @media (min-width: 761px) {
+    .actu :global(.actu__photo:not(.actu__photo--petite)) { aspect-ratio: 16 / 10; object-fit: cover; object-position: center 60%; }
+  }
+  .actu h2 { font-size: 1.45rem; margin: 1.8rem 0 0.4rem; }
+  .actu p { line-height: 1.7; }
+  .chantier { margin-top: 2rem; padding: 1.2rem; border: 2px dashed var(--accent, #b5532a); border-radius: 16px; }
+  .chantier h2 { margin-top: 0; }
+  .chantier__note { font-weight: 700; margin: 0 0 0.8rem; }
+  .chantier__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .chantier__cadre { aspect-ratio: 4 / 5; border-radius: 12px; background: rgba(0, 0, 0, 0.06); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0.8rem; font-weight: 600; }
+  .chantier__texte { margin: 0.9rem 0 0; font-style: italic; }
+  .actu__appel { margin: 2.2rem 0 1.4rem; padding: 1.4rem; border-radius: 14px; background: rgba(0, 0, 0, 0.05); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  .actu__appel p { margin: 0; font-weight: 700; font-size: 1.15rem; }
+  /* Sur ordinateur, les cadres réservés au chantier restent bas (placés après la règle de base pour la remplacer). */
+  @media (min-width: 761px) { .chantier__cadre { aspect-ratio: auto; height: 200px; } }
+</style>

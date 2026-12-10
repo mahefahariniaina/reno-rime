@@ -1,0 +1,10 @@
+---
+// Téléphone ou e-mail protégé contre les robots qui aspirent les pages (09.12.2026, demandé par Adrien).
+// La page ne contient qu'un code ; un petit script le remet en clair dans le navigateur du visiteur (voir Base.astro).
+import { entreprise as e } from '../data/contenu';
+interface Props { type: 'tel' | 'mail'; class?: string }
+const { type, class: cls } = Astro.props;
+const brut = type === 'tel' ? `${e.telephone}|${e.telephoneLien}` : e.email;
+const code = Buffer.from([...brut].reverse().join(''), 'utf-8').toString('base64');
+---
+<a class={cls} href="#contact" data-protege={code} data-type={type}><slot /><span data-texte>{type === 'tel' ? 'Appeler' : 'Écrire un e-mail'}</span></a>

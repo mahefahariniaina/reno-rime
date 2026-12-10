@@ -19,7 +19,7 @@ const { titre, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     <meta name="description" content={description} />
-    {domaine ? <link rel="canonical" href={`https://${domaine}/`} /> : <meta name="robots" content="noindex, nofollow" />}
+    {domaine ? <link rel="canonical" href={`https://${domaine}${Astro.url.pathname}`} /> : <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={lien('/favicon.ico?v=2')} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={lien('/favicon.svg?v=2')} />
     <link rel="icon" type="image/png" sizes="32x32" href={lien('/favicon-32.png?v=2')} />
@@ -93,6 +93,16 @@ const { titre, description } = Astro.props;
           envoi.disabled = false;
         }),
       );
+    </script>
+    <script is:inline>
+      // Remet en clair le téléphone et l'e-mail protégés contre les robots (voir components/Protege.astro).
+      document.querySelectorAll('[data-protege]').forEach(function (a) {
+        var s = atob(a.getAttribute('data-protege')).split('').reverse().join('');
+        var t = a.querySelector('[data-texte]');
+        if (a.getAttribute('data-type') === 'tel') {
+          var p = s.split('|'); a.href = 'tel:' + p[1]; t.textContent = p[0]; a.setAttribute('aria-label', 'Appeler le ' + p[0]);
+        } else { a.href = 'mailto:' + s; t.textContent = s; }
+      });
     </script>
   </body>
 </html>

@@ -17,6 +17,7 @@ export const entreprise = {
   npaVille: '1304 Cossonay-Ville',
   telephone: '079 764 25 64',
   telephoneLien: '+41797642564',
+  email: 'yann@renorime.ch', // donné par Joël le 09.12.2026
   instagram: { compte: '@reno_rime_charpente', lien: 'https://www.instagram.com/reno_rime_charpente/' },
   ficheGoogle: 'https://maps.google.com/?cid=1729461971751667560',
 };
@@ -32,11 +33,11 @@ export const nav = [
 export const accueil = {
   titre: 'Charpente et couverture\nà Cossonay',
   texte:
-    'Charpentes, toitures, cabanes et remises, pergolas, carports et lambris : Réno Rime construit et rénove en bois, du levage de la charpente jusqu’aux finitions.',
+    'Charpentes, toitures et isolation : Réno Rime construit et rénove, du levage de la charpente jusqu’aux finitions. Et aussi cabanes, remises, pergolas, carports et lambris.',
   photo: 'couverture.jpg',
   alt: 'Rénovation d’une toiture par Réno Rime, avec vue sur le lac',
   badge: { chiffre: '5,0 sur Google', texte: '3 avis clients' },
-  points: ['Charpente', 'Couverture', 'Cabanes, pergolas et carports'],
+  points: ['Charpente', 'Couverture', 'Isolation'],
 };
 
 export const prestations = {
@@ -54,6 +55,13 @@ export const prestations = {
       texte: 'Rénovation et réfection de toitures, avec échafaudage et sécurité du chantier.',
       photo: 'couverture.jpg',
       picto: 'isolation',
+    },
+    {
+      titre: 'Isolation',
+      texte: 'Rénovation énergétique : isolation des toitures avec isofloc, et des façades avec bardage en bois.',
+      photo: 'isofloc-camion.jpg',
+      picto: 'isolation',
+      lien: { texte: 'Lire notre article sur isofloc', href: '/actualites/isofloc/' },
     },
     {
       titre: 'Cabanes et remises',
@@ -91,8 +99,8 @@ export const entrepriseSection = {
   alt: 'L’équipe Réno Rime sur une charpente, pendant le levage à la grue',
   points: [
     { titre: 'Charpente et couverture.', texte: 'La structure du toit et la toiture, faites par la même équipe.' },
-    { titre: 'Petites constructions en bois.', texte: 'Cabanes, remises, pergolas et carports, pour les particuliers.' },
-    { titre: 'Un numéro direct.', texte: 'Vous appelez le 079 764 25 64 et parlez de votre projet.' },
+    { titre: 'Isolation.', texte: 'Joël Rime est applicateur isofloc diplômé.' },
+    { titre: 'Un numéro direct.', texte: 'Vous appelez et parlez de votre projet directement avec nous.' },
   ],
 };
 
@@ -131,14 +139,14 @@ export const region = {
 export const contact = {
   surtitre: 'Contact',
   titre: 'Parlons de votre projet',
-  texte: 'Décrivez-nous votre projet de charpente, de toiture ou de construction en bois. Nous vous rappelons.',
-  texteAppel: 'Un projet de charpente, de toiture ou de construction en bois ? Appelez-nous directement.',
-  types: ['Charpente', 'Couverture', 'Cabane ou remise', 'Pergola', 'Carport', 'Lambris', 'Autre'],
+  texte: 'Décrivez-nous votre projet de charpente, de toiture, d’isolation ou de construction en bois. Nous vous rappelons.',
+  texteAppel: 'Un projet de charpente, de toiture, d’isolation ou de construction en bois ? Appelez-nous directement.',
+  types: ['Charpente', 'Couverture', 'Isolation', 'Cabane ou remise', 'Pergola', 'Carport', 'Lambris', 'Autre'],
 };
 
 export const appel = {
   titre: 'Un projet en bois ?',
-  texte: 'Charpente, toiture, cabane ou pergola : appelez-nous ou envoyez votre demande.',
-  texteAppel: 'Charpente, toiture, cabane ou pergola : appelez-nous.',
+  texte: 'Charpente, toiture ou isolation : appelez-nous ou envoyez votre demande.',
+  texteAppel: 'Charpente, toiture ou isolation : appelez-nous.',
   photo: 'charpente.jpg',
 };

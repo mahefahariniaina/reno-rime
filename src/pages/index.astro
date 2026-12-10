@@ -4,9 +4,10 @@ import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import Picto from '../components/Picto.astro';
+import Protege from '../components/Protege.astro';
 import {
   entreprise as e, nav, accueil, prestations, entrepriseSection as apropos,
-  avis, realisations, region, contact, appel,
+  avis, realisations, region, contact, appel, lien,
 } from '../data/contenu';
 import { emailDevis } from '../../site.config.mjs';
 
@@ -21,9 +22,7 @@ const br = (t: string) => t.split('\n');
       <nav class="entete__nav" aria-label="Navigation principale">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
-      <a href={`tel:${e.telephoneLien}`} class="bouton bouton--contour entete__tel" aria-label={`Appeler le ${e.telephone}`}>
-        <Icon name="phone" size={16} /> <span>{e.telephone}</span>
-      </a>
+      <Protege type="tel" class="bouton bouton--contour entete__tel"><Icon name="phone" size={16} /> </Protege>
       <button class="entete__burger" aria-label="Menu" aria-expanded="false"><Icon name="menu" size={26} /></button>
     </div>
   </header>
@@ -66,7 +65,7 @@ const br = (t: string) => t.split('\n');
               <div class="carte__photo"><Photo src={p.photo} alt={p.titre} sizes="(max-width: 760px) 85vw, 33vw" /></div>
               <h3 class="carte__titre"><Picto nom={p.picto} /> {p.titre}</h3>
               <p>{p.texte}</p>
-              <a href="#contact" class="lien">En savoir plus <Icon name="arrowRight" size={13} /></a>
+              {p.lien ? <a href={lien(p.lien.href)} class="lien">{p.lien.texte} <Icon name="arrowRight" size={13} /></a> : <a href="#contact" class="lien">En savoir plus <Icon name="arrowRight" size={13} /></a>}
             </article>
           ))}
         </div>
@@ -187,7 +186,11 @@ const br = (t: string) => t.split('\n');
           <ul class="coordonnees">
             <li>
               <span class="coordonnees__icone"><Icon name="phone" size={20} /></span>
-              <div><small>Téléphone</small><a href={`tel:${e.telephoneLien}`}>{e.telephone}</a></div>
+              <div><small>Téléphone</small><Protege type="tel" /></div>
+            </li>
+            <li>
+              <span class="coordonnees__icone"><Icon name="mail" size={20} /></span>
+              <div><small>E-mail</small><Protege type="mail" /></div>
             </li>
             <li>
               <span class="coordonnees__icone"><Icon name="pin" size={20} /></span>
@@ -203,7 +206,7 @@ const br = (t: string) => t.split('\n');
           <div class="formulaire">
             <h3>Votre demande</h3>
             <p>Appelez-nous pour parler de votre projet et demander un devis.</p>
-            <a href={`tel:${e.telephoneLien}`} class="bouton bouton--accent"><Icon name="phone" size={15} /> {e.telephone}</a>
+            <Protege type="tel" class="bouton bouton--accent"><Icon name="phone" size={15} /> </Protege>
           </div>
         )}
         {emailDevis && <form class="formulaire" data-devis data-tel={e.telephone} action={`https://formsubmit.co/${emailDevis}`} method="POST">
@@ -237,7 +240,7 @@ const br = (t: string) => t.split('\n');
         <p>{emailDevis ? appel.texte : appel.texteAppel}</p>
         <div class="boutons">
           <a href="#contact" class="bouton bouton--accent">Demander un devis <Icon name="arrowRight" size={15} /></a>
-          <a href={`tel:${e.telephoneLien}`} class="bouton bouton--contour-clair"><Icon name="phone" size={15} /> {e.telephone}</a>
+          <Protege type="tel" class="bouton bouton--contour-clair"><Icon name="phone" size={15} /> </Protege>
         </div>
       </div>
     </section>
@@ -248,9 +251,10 @@ const br = (t: string) => t.split('\n');
     <div class="conteneur pied__grille">
       <div>
         <a href="#accueil" class="entete__logo" aria-label={`${e.nom}, retour en haut`}><Logo clair /></a>
-        <p>Charpente, couverture et constructions en bois à Cossonay-Ville.</p>
+        <p>Charpente, couverture, isolation et constructions en bois à Cossonay-Ville.</p>
         <ul class="pied__contact">
-          <li><Icon name="phone" size={15} /> <a href={`tel:${e.telephoneLien}`}>{e.telephone}</a></li>
+          <li><Icon name="phone" size={15} /> <Protege type="tel" /></li>
+          <li><Icon name="mail" size={15} /> <Protege type="mail" /></li>
           <li><Icon name="instagram" size={15} /> <a href={e.instagram.lien} target="_blank" rel="noopener">{e.instagram.compte}</a></li>
           <li><Icon name="pin" size={15} /> {e.adresse}, {e.npaVille}</li>
         </ul>
