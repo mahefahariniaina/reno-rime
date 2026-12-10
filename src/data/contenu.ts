@@ -100,14 +100,18 @@ export const prestations = {
 export const entrepriseSection = {
   surtitre: 'L’entreprise',
   titre: 'Du dessin\nà la réalisation',
+  // Texte validé par Adrien le 10.12.2026 : un paragraphe, puis des points courts (on ne doit pas lire).
   texte:
-    'Une équipe jeune, sur vos chantiers. Réno Rime existe depuis 2018 et est installée à Cossonay-Ville. L’équipe prend en charge la charpente, la couverture et l’isolation, et réalise aussi pergolas, couverts et aménagements de combles.',
+    'Depuis 2018, notre jeune équipe de Cossonay-Ville rénove et transforme les maisons entre Morges, Yverdon et le pied du Jura. Une seule équipe dessine, construit et isole votre projet : un seul interlocuteur, du premier rendez-vous à la fin du chantier.',
   photo: 'toiture-grue.jpg',
   alt: 'L’équipe Réno Rime sur une charpente, pendant le levage à la grue',
   points: [
-    { titre: 'Charpente et couverture.', texte: 'La structure du toit et la toiture, faites par la même équipe.' },
-    { titre: 'Isolation.', texte: 'Joël Rime est applicateur isofloc diplômé.' },
-    { titre: 'Un numéro direct.', texte: 'Vous appelez et parlez de votre projet directement avec nous.' },
+    { titre: 'Une seule équipe, du dessin au chantier', texte: '' },
+    { titre: 'Spécialistes de la rénovation', texte: '' },
+    { titre: 'Applicateur isofloc diplômé', texte: '' },
+    { titre: 'Une trentaine de chantiers par année', texte: '' },
+    { titre: 'On passe voir chez vous', texte: '' },
+    { titre: '5,0 sur Google', texte: '' },
   ],
 };
 
