@@ -31,9 +31,9 @@ export const nav = [
 ];
 
 export const accueil = {
-  titre: 'Charpente et couverture\nà Cossonay',
+  titre: 'Charpente, couverture\net isolation à Cossonay',
   texte:
-    'Charpentes, toitures et isolation : Réno Rime construit et rénove, du levage de la charpente jusqu’aux finitions. Et aussi cabanes, remises, pergolas, carports et lambris.',
+    'Charpente, couverture et isolation : Réno Rime s’occupe de votre projet complet, du dessin à la réalisation.',
   photo: 'couverture.jpg',
   alt: 'Rénovation d’une toiture par Réno Rime, avec vue sur le lac',
   badge: { chiffre: '5,0 sur Google', texte: '3 avis clients' },
@@ -42,7 +42,7 @@ export const accueil = {
 
 export const prestations = {
   surtitre: 'Nos prestations',
-  titre: 'Du toit\naux finitions en bois',
+  titre: 'De la charpente\nà l’isolation',
   liste: [
     {
       titre: 'Charpente',
@@ -63,27 +63,34 @@ export const prestations = {
       picto: 'isolation',
       lien: { texte: 'Lire notre article sur isofloc', href: '/actualites/isofloc/' },
     },
+    // Cartes nommées d'après leurs photos et les messages de Joël du 07.12.2026 (surélévation, agrandissement, granges, bardage). 10.12.2026.
     {
-      titre: 'Cabanes et remises',
-      texte: 'Cabanes de jardin, remises et annexes en bois, avec bardage et portes coulissantes.',
-      photo: 'remise.jpg',
+      titre: 'Surélévations et agrandissements',
+      texte: 'Éléments de murs en bois posés à la grue, pour surélever ou agrandir une maison.',
+      photo: 'ossature.jpg',
       picto: 'ossature',
     },
     {
-      titre: 'Pergolas',
-      texte: 'Pergolas en bois contre la façade, pour profiter de la terrasse à l’ombre.',
+      titre: 'Granges et bardages',
+      texte: 'Rénovation de granges et de vieilles fermes, façades habillées de bois.',
+      photo: 'remise.jpg',
+      picto: 'charpente',
+    },
+    {
+      titre: 'Pergolas de terrasse',
+      texte: 'Pergola en bois contre la façade, pour profiter de la terrasse à l’ombre.',
       photo: 'pergola.jpg',
       picto: 'couvert',
     },
     {
-      titre: 'Carports',
-      texte: 'Couverts à voiture en bois, adossés à la maison ou indépendants.',
+      titre: 'Couverts en bois',
+      texte: 'Couvert devant l’entrée de la maison, avec un local de rangement habillé de bois.',
       photo: 'carport.jpg',
       picto: 'couvert',
     },
     {
-      titre: 'Lambris',
-      texte: 'Lambris aux murs et sous les combles, pour habiller une pièce de bois.',
+      titre: 'Aménagement des combles',
+      texte: 'Lambris en bois sous les combles, avec trappes d’accès au rangement.',
       photo: 'lambris.jpg',
       picto: 'interieur',
     },
@@ -92,9 +99,9 @@ export const prestations = {
 
 export const entrepriseSection = {
   surtitre: 'L’entreprise',
-  titre: 'Une équipe jeune,\nsur vos chantiers',
+  titre: 'Du dessin\nà la réalisation',
   texte:
-    'Réno Rime est installée à Cossonay-Ville. L’équipe prend en charge la charpente et la couverture, et réalise aussi les petites constructions en bois du jardin et de la maison.',
+    'Une équipe jeune, sur vos chantiers. Réno Rime est installée à Cossonay-Ville. L’équipe prend en charge la charpente, la couverture et l’isolation, et réalise aussi pergolas, couverts et aménagements de combles.',
   photo: 'toiture-grue.jpg',
   alt: 'L’équipe Réno Rime sur une charpente, pendant le levage à la grue',
   points: [
@@ -124,8 +131,7 @@ export const realisations = {
     { photo: 'isofloc-chantier-gimel.jpg', titre: 'Isofloc : l’isolation de toiture qui protège de la chaleur', lien: '/actualites/isofloc/', bouton: 'Lire l’article' },
     { photo: 'levage.jpg', titre: 'Levage d’une charpente à la grue' },
     { photo: 'ossature.jpg', titre: 'Pose d’éléments en bois' },
-    { photo: 'remise.jpg', titre: 'Remise en bois avec porte coulissante' },
-    { photo: 'cabane.jpg', titre: 'Cabane en bois' },
+    { photo: 'remise.jpg', titre: 'Grange en bois avec porte coulissante' },
     { photo: 'toiture-grue.jpg', titre: 'Charpente de toiture' },
     { photo: 'pergola.jpg', titre: 'Pergola sur terrasse' },
   ],
@@ -143,7 +149,7 @@ export const contact = {
   titre: 'Parlons de votre projet',
   texte: 'Décrivez-nous votre projet de charpente, de toiture, d’isolation ou de construction en bois. Nous vous rappelons.',
   texteAppel: 'Un projet de charpente, de toiture, d’isolation ou de construction en bois ? Appelez-nous directement.',
-  types: ['Charpente', 'Couverture', 'Isolation', 'Cabane ou remise', 'Pergola', 'Carport', 'Lambris', 'Autre'],
+  types: ['Charpente', 'Couverture', 'Isolation', 'Surélévation ou agrandissement', 'Autre'],
 };
 
 export const appel = {
