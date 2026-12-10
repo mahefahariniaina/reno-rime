@@ -25,7 +25,7 @@ export const entreprise = {
 export const nav = [
   { label: 'Accueil', href: '#accueil' },
   { label: 'Prestations', href: '#prestations' },
-  { label: 'Réalisations', href: '#realisations' },
+  { label: 'Chantiers et actualités', href: '#realisations' },
   { label: 'Avis', href: '#avis' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -117,9 +117,11 @@ export const avis = {
 
 // Photos de la fiche Google. Lieux inconnus : on ne les affiche pas.
 export const realisations = {
-  surtitre: 'Nos réalisations',
-  titre: 'Nos derniers chantiers',
+  // Un seul titre (10.12.2026, demandé par Adrien). Les articles se placent en tête de la galerie, le plus récent d'abord.
+  titre: 'Chantiers et actualités',
   liste: [
+    // Titre de la carte d'après les recherches Google en Suisse : isofloc 720, isolation chaleur 590, isolation toiture 110 par mois.
+    { photo: 'isofloc-chantier-gimel.jpg', titre: 'Isofloc : l’isolation de toiture qui protège de la chaleur', lien: '/actualites/isofloc/', bouton: 'Lire l’article' },
     { photo: 'levage.jpg', titre: 'Levage d’une charpente à la grue' },
     { photo: 'ossature.jpg', titre: 'Pose d’éléments en bois' },
     { photo: 'remise.jpg', titre: 'Remise en bois avec porte coulissante' },

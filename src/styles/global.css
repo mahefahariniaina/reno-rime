@@ -134,6 +134,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 .realisation p { display: flex; align-items: center; gap: 6px; font-size: 15px; }
 .realisation p svg { color: var(--sombre); }
 .realisation__photo { overflow: hidden; }
+/* Carte d'un article dans la galerie : toute la carte est un lien, avec un bouton. */
+.realisation--article { display: block; color: inherit; text-decoration: none; }
+.realisation__texte { padding-top: 14px; }
+.realisation__texte h3 { margin-bottom: 12px; }
+.realisation--article:hover .bouton--accent { background: var(--accent-fonce); }
 .realisation img { width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .realisation:hover img { transform: scale(1.06); }
 

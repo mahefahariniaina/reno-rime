@@ -127,7 +127,6 @@ const br = (t: string) => t.split('\n');
       <div class="conteneur">
         <div class="tete">
           <div>
-            <p class="surtitre">{realisations.surtitre}</p>
             <h2>{realisations.titre}</h2>
           </div>
           <div class="fleches fleches--haut">
@@ -137,7 +136,15 @@ const br = (t: string) => t.split('\n');
           </div>
         </div>
         <div class="piste">
-          {realisations.liste.map((r) => (
+          {realisations.liste.map((r) => r.lien ? (
+            <a class="realisation realisation--article" href={lien(r.lien)}>
+              <div class="realisation__photo"><Photo src={r.photo} alt={r.titre} sizes="(max-width: 760px) 85vw, 33vw" /></div>
+              <div class="realisation__texte">
+                <h3>{r.titre}</h3>
+                <span class="bouton bouton--accent">{r.bouton} <Icon name="arrowRight" size={15} /></span>
+              </div>
+            </a>
+          ) : (
             <figure class="realisation">
               <div class="realisation__photo"><Photo src={r.photo} alt={r.titre} sizes="(max-width: 760px) 85vw, 33vw" /></div>
               <figcaption>
