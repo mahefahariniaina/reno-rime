@@ -1,16 +1,14 @@
 ---
-// Logo provisoire : une ferme de charpente (le triangle du toit, le poinçon et deux contrefiches) + le nom.
+// Logo Réno Rime : la maison jaune avec le « R » noir et le toit noir, comme sur le logo du client.
 interface Props { clair?: boolean }
 const { clair = false } = Astro.props;
 ---
 
 <span class:list={['logo', { 'logo--clair': clair }]}>
-  <svg class="logo__signe" viewBox="0 0 48 34" width="46" height="33" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter">
-      <path d="M3 30 24 5l21 25" stroke-width="4.2" />
-      <path d="M1 30.5h46" stroke-width="3.4" />
-      <path d="M24 9v21M24 29 14.5 18.6M24 29l9.5-10.4" stroke-width="2.4" class="logo__bois" />
-    </g>
+  <svg class="logo__signe" viewBox="0 0 48 45" width="44" height="41" aria-hidden="true">
+    <path class="logo__toit" d="M0 19.5 24 1l24 18.5-3 3.6L24 7 3 23.1Z" fill="#111" />
+    <path d="M7 21.5 24 8.7l17 12.8V42a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 7 42Z" fill="#fded3c" />
+    <path fill="#111" fill-rule="evenodd" d="M13.5 17H27a7.6 7.6 0 0 1 3.3 14.5L39 44.5h-8.6L23.4 32.2h-2.6v12.3h-7.3ZM20.8 22.6v4.4h5.4a2.2 2.2 0 0 0 0-4.4Z" />
   </svg>
   <span class="logo__nom"><b>Réno</b> Rime</span>
 </span>
